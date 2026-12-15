@@ -1,0 +1,15 @@
+# Netlify configuration for this Next.js (App Router) site.
+# When you "Import an existing project" from Git, Netlify auto-detects Next.js
+# and installs the official Next.js Runtime. This file makes that explicit and
+# pins the Node version so the build is deterministic.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# The official Netlify Next.js runtime (handles SSR, routing, image handling).
+# Netlify installs this automatically; declaring it keeps builds reproducible.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

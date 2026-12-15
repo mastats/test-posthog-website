@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs><linearGradient id="g205" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#84cc16"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g205)"/>
+  <g><circle cx="742" cy="140" r="291" fill="#ffffff" opacity="0.34"/><rect x="675" y="-76" width="225" height="225" rx="31" fill="#0b0b17" opacity="0.14" transform="rotate(80 787 36)"/><rect x="413" y="254" width="260" height="260" rx="36" fill="#0b0b17" opacity="0.33" transform="rotate(59 543 384)"/><circle cx="256" cy="43" r="79" fill="#ffffff" opacity="0.29"/><rect x="192" y="274" width="123" height="123" rx="17" fill="#0b0b17" opacity="0.27" transform="rotate(85 254 336)"/><polygon points="31,233 -125,544 186,544" fill="#ffffff" opacity="0.51"/><rect x="582" y="379" width="193" height="193" rx="27" fill="#0b0b17" opacity="0.28" transform="rotate(83 679 475)"/><circle cx="523" cy="181" r="98" fill="#ffffff" opacity="0.30"/><rect x="141" y="-48" width="96" height="96" rx="14" fill="#ffffff" opacity="0.23" transform="rotate(87 189 0)"/></g>
+</svg>

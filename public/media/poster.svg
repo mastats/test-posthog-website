@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#pg)"/>
+  <circle cx="640" cy="360" r="64" fill="#ffffff" opacity="0.92"/>
+  <polygon points="618,326 618,394 678,360" fill="#4c1d95"/>
+  <text x="640" y="672" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="600" fill="#ffffff" opacity="0.85">Nebula · Sample clip</text>
+</svg>
