@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, Mail, Send, Sparkles } from "lucide-react";
+import posthog from "posthog-js";
 import {
   Badge,
   Button,
@@ -22,6 +23,7 @@ export default function SignupWidget() {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    posthog.capture("newsletter_subscribed");
     setDone(true);
     toast({
       title: "You are on the list",

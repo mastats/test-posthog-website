@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import posthog from "posthog-js";
 import {
   Bookmark,
   Copy,
@@ -83,11 +84,17 @@ export function PostInteractions({
     const isOn = reacted[key];
     setCounts((prev) => ({ ...prev, [key]: prev[key] + (isOn ? -1 : 1) }));
     setReacted((prev) => ({ ...prev, [key]: !isOn }));
+    posthog.capture("blog_reaction_toggled", {
+      reaction: key,
+      active: !isOn,
+      post_title: title,
+    });
   }
 
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(absoluteUrl);
+      posthog.capture("blog_link_copied", { post_title: title });
       toast({
         title: "Link copied",
         description: "The article URL is on your clipboard.",
@@ -127,6 +134,10 @@ export function PostInteractions({
       date: new Date().toISOString().slice(0, 10),
       text: form.comment.trim(),
     };
+    posthog.capture("blog_comment_posted", {
+      post_title: title,
+      comment_length: next.text.length,
+    });
     setComments((prev) => [next, ...prev]);
     setForm({ name: "", email: "", comment: "" });
     toast({

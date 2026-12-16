@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import posthog from "posthog-js";
 import { useCart } from "@/components/providers/cart-provider";
 import { Drawer } from "@/components/ui/drawer";
 import { buttonVariants } from "@/components/ui/button";
@@ -34,7 +35,13 @@ export function CartDrawer() {
             </div>
             <Link
               href="/checkout"
-              onClick={closeCart}
+              onClick={() => {
+                posthog.capture("checkout_started", {
+                  item_count: count,
+                  subtotal,
+                });
+                closeCart();
+              }}
               className={cn(buttonVariants({ size: "lg" }), "w-full")}
               data-attr="cart-checkout"
             >
@@ -115,7 +122,15 @@ export function CartDrawer() {
               <button
                 type="button"
                 aria-label={`Remove ${item.product.name}`}
-                onClick={() => removeItem(item.product.id, item.variant)}
+                onClick={() => {
+                  posthog.capture("cart_item_removed", {
+                    product_id: item.product.id,
+                    product_name: item.product.name,
+                    quantity: item.quantity,
+                    variant: item.variant,
+                  });
+                  removeItem(item.product.id, item.variant);
+                }}
                 className="self-start rounded p-1 text-muted-foreground transition-colors hover:text-destructive"
               >
                 <Trash2 className="h-4 w-4" />

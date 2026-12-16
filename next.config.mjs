@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Next 14 needs this flag to run instrumentation.ts (PostHog log export).
+  experimental: { instrumentationHook: true },
   // Lint is intentionally not a build gate: this test site has a lot of
   // hand-written copy and deliberate <img> usage. Type-checking still runs.
   eslint: { ignoreDuringBuilds: true },

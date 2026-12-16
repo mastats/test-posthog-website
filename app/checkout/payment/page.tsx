@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
 import {
   ArrowLeft,
   CreditCard,
@@ -37,7 +38,7 @@ const paymentMethods = [
 export default function PaymentPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { subtotal } = useCart();
+  const { subtotal, count } = useCart();
   const mounted = useMounted();
   const [method, setMethod] = React.useState("card");
 
@@ -48,6 +49,13 @@ export default function PaymentPage() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    posthog.capture("order_placed", {
+      payment_method: method,
+      item_count: count,
+      subtotal,
+      tax,
+      total,
+    });
     toast({
       title: "Payment confirmed",
       description: "Placing your order…",

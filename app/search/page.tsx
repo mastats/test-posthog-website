@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import {
   ArrowUpRight,
   Clock,
@@ -144,6 +145,11 @@ export default function SearchPage() {
     const t = (term ?? query).trim();
     setOpen(false);
     if (!t) return;
+    posthog.capture("search_submitted", {
+      query_length: t.length,
+      from_suggestion: term !== undefined,
+      sort,
+    });
     setQuery(t);
     setRecent((prev) =>
       [t, ...prev.filter((r) => r.toLowerCase() !== t.toLowerCase())].slice(0, 6)

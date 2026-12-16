@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import {
   ArrowRight,
   Check,
@@ -208,6 +209,13 @@ export default function PricingPage() {
                   href="/checkout"
                   data-attr={`select-plan-${plan.id}`}
                   data-plan={plan.id}
+                  onClick={() =>
+                    posthog.capture("plan_selected", {
+                      plan_id: plan.id,
+                      billing_cycle: annual ? "annual" : "monthly",
+                      price,
+                    })
+                  }
                   className={cn(
                     buttonVariants({
                       variant: highlighted ? "primary" : "outline",

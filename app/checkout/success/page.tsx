@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import {
   ArrowRight,
   CheckCircle2,
@@ -77,6 +78,7 @@ export default function SuccessPage() {
 
   const submitFeedback = (value: number) => {
     setRating(value);
+    posthog.capture("checkout_feedback_submitted", { rating: value });
     toast({
       title: "Thanks for the feedback!",
       description: `You rated checkout ${value} out of 5.`,

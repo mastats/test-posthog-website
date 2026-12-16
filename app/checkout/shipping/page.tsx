@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
 import { ArrowLeft, ArrowRight, Truck, Zap } from "lucide-react";
 import {
   Card,
@@ -57,6 +58,10 @@ export default function ShippingPage() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    posthog.capture("shipping_details_submitted", {
+      delivery_method: deliveryMethod,
+      billing_same_as_shipping: sameBilling,
+    });
     toast({
       title: "Shipping details saved",
       description: "Continuing to payment.",

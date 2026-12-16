@@ -3,6 +3,7 @@
 import { ThemeProvider } from "./theme-provider";
 import { ToastProvider } from "./toast-provider";
 import { CartProvider } from "./cart-provider";
+import { PostHogInit } from "./posthog-provider";
 
 /**
  * App-wide client providers. The PostHog setup wizard typically wraps the app
@@ -11,10 +12,12 @@ import { CartProvider } from "./cart-provider";
  */
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <CartProvider>{children}</CartProvider>
-      </ToastProvider>
-    </ThemeProvider>
+    <PostHogInit>
+      <ThemeProvider>
+        <ToastProvider>
+          <CartProvider>{children}</CartProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </PostHogInit>
   );
 }
