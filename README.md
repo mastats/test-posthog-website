@@ -126,3 +126,4 @@ scripts/gen-assets.mjs   # regenerates the SVG assets
 - **Images/media**: SVG art is generated deterministically by `scripts/gen-assets.mjs` (`node scripts/gen-assets.mjs`). Sample video/audio live in `public/media/`.
 - **Icons**: `lucide-react` v1 removed brand icons (GitHub/X/LinkedIn/YouTube) — socials use inline SVG. Use generic lucide icons elsewhere.
 - **Lint** is not a build gate (`eslint.ignoreDuringBuilds`), but **type-checking is** — the build fails on type errors.
+- Re-Deploy
