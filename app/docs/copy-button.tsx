@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import posthog from "posthog-js";
 import { useToast } from "@/components/providers/toast-provider";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +47,10 @@ export function CopyButton({ code, label = "Copy", className }: CopyButtonProps)
         document.body.removeChild(ta);
       }
       setCopied(true);
+      posthog.capture("docs_code_copied", {
+        code_length: code.length,
+        page_path: window.location.pathname,
+      });
       toast({ title: "Copied to clipboard", variant: "success" });
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1600);

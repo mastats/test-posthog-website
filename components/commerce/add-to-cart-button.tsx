@@ -1,6 +1,7 @@
 "use client";
 
 import { ShoppingCart } from "lucide-react";
+import posthog from "posthog-js";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { useCart } from "@/components/providers/cart-provider";
 import { useToast } from "@/components/providers/toast-provider";
@@ -40,6 +41,13 @@ export function AddToCartButton({
       data-product={product.slug}
       onClick={() => {
         addItem(product, quantity, selectedVariant);
+        posthog.capture("product_added_to_cart", {
+          product_id: product.id,
+          product_name: product.name,
+          price: product.price,
+          quantity,
+          variant: selectedVariant,
+        });
         toast({
           title: "Added to cart",
           description: product.name,

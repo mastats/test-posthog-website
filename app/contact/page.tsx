@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import posthog from "posthog-js";
 import {
   Clock,
   ExternalLink,
@@ -124,6 +125,7 @@ export default function ContactPage() {
       });
       return;
     }
+    posthog.capture("contact_form_submitted", { subject: form.subject });
     setForm(initialForm);
     setConsent(false);
     toast({
